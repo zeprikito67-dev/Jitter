@@ -1,0 +1,52 @@
+{
+  "geode": "6.0.0",
+  "gd": {
+    "android": "2.2091"
+  },
+  "version": "v1.0.0",
+  "id": "yourname.jitter-click-buffer",
+  "name": "Jitter Click Buffer",
+  "developer": "yourname",
+  "description": "Input buffer feito para Jitter Click e Alternative Spam: preserva a ordem de press/release.",
+  "tags": ["gameplay", "utility"],
+  "settings": {
+    "enabled": {
+      "type": "bool",
+      "name": "Ativar Jitter Click Buffer",
+      "description": "Liga/desliga o buffer. Desligado = o jogo recebe os inputs como no original.",
+      "default": true
+    },
+    "buffer-mode": {
+      "type": "string",
+      "name": "Modo do Buffer",
+      "description": "<cy>Strict</c>: no máximo 1 evento por step de física (ordem exata, nunca perde transição). <cy>Adaptive</c>: igual, mas entrega 2 por step se a fila passar de metade do limite (menos atraso, menos garantia).",
+      "default": "Strict",
+      "one-of": ["Strict", "Adaptive"]
+    },
+    "max-buffer-size": {
+      "type": "int",
+      "name": "Tamanho Máximo do Buffer",
+      "description": "Máximo de eventos na fila. Ao estourar, o par press+release mais antigo é descartado.",
+      "default": 16,
+      "min": 2,
+      "max": 64,
+      "control": {
+        "arrows": true,
+        "slider": true
+      }
+    },
+    "processing-mode": {
+      "type": "string",
+      "name": "Modo de Processamento",
+      "description": "<cy>Low Latency</c>: se não há fila, o evento passa na hora (zero atraso). <cy>Always Queued</c>: todo evento espera o início do próximo step (atraso de até 1 step, ordem mais previsível).",
+      "default": "Low Latency",
+      "one-of": ["Low Latency", "Always Queued"]
+    },
+    "debug-mode": {
+      "type": "bool",
+      "name": "Debug Mode",
+      "description": "Escreve cada evento enfileirado/entregue/descartado no log do Geode.",
+      "default": false
+    }
+  }
+}
